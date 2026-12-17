@@ -13,7 +13,7 @@ import { runBars, type BarsState, type OrderInput } from './vendor/makefun-bars.
 
 const SYMBOLS = ['FARTCOIN', 'JITOSOL', 'POPCAT', 'RAY', 'SOL', 'WETH', 'WIF'];
 const SLIP_BPS = 300;
-const MIN_TRADE = 60_000_000n; // 60 USDC in quote units (6 decimals)
+const MIN_TRADE = 65_000_000n; // 65 USDC in quote units (6 decimals): skip dust rebalances
 const CAP = 0.24; // per-symbol weight cap (harness cap is 25%)
 
 const history = new Map<string, number[]>();
@@ -53,7 +53,7 @@ function vol(sym: string, bars: number): number {
 
 function gate(sym: string): number {
   // Per-symbol trend gate: sigmoid of the trailing 14h return.
-  return 0.1 + 0.9 / (1 + Math.exp(-ret(sym, 14) / 0.045));
+  return 0.1 + 0.9 / (1 + Math.exp(-ret(sym, 14) / 0.044));
 }
 
 function targets(): { exp: number; weights: Map<string, number> } {
